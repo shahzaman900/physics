@@ -1,0 +1,121 @@
+.container {
+  background-color: #fff;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-title);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.track {
+  position: relative;
+  height: 60px;
+  background-color: var(--color-neutral-100);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border-bottom: 4px solid #64748b;
+  overflow: hidden; /* Ensure runner doesn't overflow */
+}
+
+.runner {
+    position: absolute;
+    bottom: 5px;
+    font-size: 2.5rem;
+    /* transition: left 0.1s linear;  <-- REMOVED: Conflicts with JS animation loop */
+    will-change: left; /* Hint for browser optimization */
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.meter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.meterLabel {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+}
+
+.meterValue {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-text-title);
+    min-width: 120px; /* Prevent layout shift when numbers change */
+    text-align: center;
+}
+
+.controlsColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.sliderGroup {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 12px;
+}
+
+.sliderLabel {
+    font-weight: 700;
+    color: #92400e;
+    display: flex;
+    justify-content: space-between;
+}
+
+.slider {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #d97706; 
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #b45309;
+}
+
+.runBtn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background-color: var(--color-success);
+    color: white;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #15803d;
+    transition: all 0.1s;
+}
+
+.runBtn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}

@@ -1,0 +1,86 @@
+.container {
+  background-color: #fff;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-title);
+}
+
+.icon {
+  font-size: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: 700;
+  color: var(--color-text-title);
+  font-size: 0.9rem;
+}
+
+.input {
+  padding: 1rem;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
+.resultArea {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: var(--color-neutral-100);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.resultLabel {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text-body);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.resultValue {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-success);
+}
+
+.calculateBtn {
+  width: 100%;
+  background-color: var(--color-text-title); /* Dark blue/black from screenshot */
+  color: white;
+  box-shadow: 0px 4px 0px #1a1a1a;
+}
+.calculateBtn:active {
+  box-shadow: 0px 0px 0px #1a1a1a;
+}

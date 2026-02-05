@@ -1,0 +1,90 @@
+.container {
+  margin-top: 1rem;
+  background-color: #fff;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-title);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.question {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.optionBtn {
+    padding: 1rem;
+    border: 2px solid var(--color-neutral-200);
+    border-radius: 12px;
+    background-color: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    color: var(--color-text-body);
+}
+
+.optionBtn:hover {
+    background-color: var(--color-neutral-100);
+    border-color: var(--color-neutral-300);
+}
+
+.optionBtn.selected {
+    border-color: var(--color-primary);
+    background-color: #eff6ff;
+    color: var(--color-primary);
+}
+
+.optionBtn.correct {
+    border-color: var(--color-success);
+    background-color: #f0fdf4;
+    color: #166534;
+}
+
+.optionBtn.incorrect {
+    border-color: var(--color-danger);
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.feedback {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.feedback.success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.feedback.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

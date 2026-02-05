@@ -1,0 +1,74 @@
+.container {
+  background-color: #fff;
+  border: 2px solid var(--color-neutral-200);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--color-text-title);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.graphArea {
+  position: relative;
+  height: 250px;
+  background-color: var(--color-neutral-100);
+  border: 2px solid var(--color-neutral-200);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.controlBtn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: #fff;
+    border-color: var(--color-neutral-200);
+    color: var(--color-text-body);
+    box-shadow: 0 4px 0 var(--color-neutral-200);
+}
+
+.controlBtn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.controlBtn.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 4px 0 var(--color-primary-dark);
+}
+
+.labelY {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-weight: 700;
+    color: var(--color-text-light);
+}
+
+.labelX {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-weight: 700;
+    color: var(--color-text-light);
+}
