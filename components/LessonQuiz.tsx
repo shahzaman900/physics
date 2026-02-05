@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import styles from './LessonQuiz.module.css';
+import { useTopicStore } from '../store/useTopicStore';
 
 type QuizOption = {
   label: string;
@@ -15,11 +16,18 @@ type LessonQuizProps = {
 };
 
 const LessonQuiz = ({ question, options, explanation }: LessonQuizProps) => {
+  const { addXp } = useTopicStore();
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
 
   const handleSelect = (idx: number) => {
     if (isAnswered) return;
+    
+    const isCorrect = options[idx].isCorrect;
+    if (isCorrect) {
+        addXp(10, "Correct!"); // Award 10 XP
+    }
+    
     setSelectedIdx(idx);
     setIsAnswered(true);
   };

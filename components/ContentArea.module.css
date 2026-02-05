@@ -9,20 +9,38 @@
 }
 
 .topBar {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 10;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-neutral-200);
+  background-color: var(--color-background);
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 3rem;
-  gap: 1rem;
+  justify-content: space-between; /* Space for XP */
 }
 
 .progressBarContainer {
-  flex: 1;
-  max-width: 600px;
-  height: 16px;
+  flex-grow: 1; /* Take up space but allow XP on right */
+  height: 12px;
   background-color: var(--color-neutral-200);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
+  margin-right: 1rem; /* Space for XP */
+}
+
+.xpHeader {
+    background-color: #fffbeb;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 800;
+    color: #d97706;
+    border: 2px solid #fcd34d;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
 }
 
 .progressBarFill {

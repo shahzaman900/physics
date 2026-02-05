@@ -16,7 +16,10 @@ import MotionGraph from './MotionGraph';
 import RelativeMotion from './RelativeMotion';
 import LessonTable from './LessonTable';
 import LessonQuiz from './LessonQuiz';
+import LessonFillBlank from './LessonFillBlank';
 import AverageSpeedSim from './AverageSpeedSim';
+import RewardNotification from './RewardNotification';
+import LessonFlashcard from './LessonFlashcard';
 
 const ContentArea = () => {
   const { selectedTopicId, selectedSubtopicId } = useTopicStore();
@@ -113,6 +116,15 @@ const ContentArea = () => {
                 <AverageSpeedSim />
              </>
          );
+      case 'fill-blank':
+          return (
+             <LessonFillBlank 
+                key={`fill-blank-${currentCardIndex}`}
+                textParts={card.fillParts} 
+                answers={card.fillAnswers} 
+                title={card.title}
+             />
+          );
       case 'table':
           return (
             <>
@@ -127,9 +139,18 @@ const ContentArea = () => {
                 <LessonTable headers={card.tableHeaders} rows={card.tableRows} />
             </>
           );
+      case 'flashcard':
+          return (
+             <LessonFlashcard 
+                term={card.title} 
+                definition={card.content} 
+                icon={card.image}
+             />
+          );
       case 'quiz':
           return (
              <LessonQuiz 
+                key={`quiz-${currentCardIndex}`}
                 question={card.content} 
                 options={card.quizOptions} 
                 explanation={card.quizExplanation} 
@@ -171,7 +192,14 @@ const ContentArea = () => {
             style={{ width: `${progressPercentage}%` }} 
           />
         </div>
+        
+        {/* XP Display */}
+        <div className={styles.xpHeader}>
+            <span>💎</span> {useTopicStore.getState().xp}
+        </div>
       </div>
+      
+      <RewardNotification />
 
       <div className={styles.contentCard}>
         <header className={styles.header}>
@@ -182,9 +210,12 @@ const ContentArea = () => {
         <div className={styles.content}>
           <div className={styles.infoBox}>
             {hasLessonContent ? (
-              <div>
-                {/* Only show emoji/title for standard content types if it's NOT a path-image */}
-                {!['formula-visual', 'calculator', 'graph', 'animation', 'table', 'quiz', 'simulator'].includes(lessonContent[currentCardIndex].type) && (
+                <div>
+                  {/* Safety check to ensure card exists */}
+                  {lessonContent[currentCardIndex] && (
+                    <>
+                      {/* Only show emoji/title for standard content types if it's NOT a path-image */}
+                      {!['formula-visual', 'calculator', 'graph', 'animation', 'table', 'quiz', 'simulator', 'fill-blank', 'flashcard'].includes(lessonContent[currentCardIndex].type) && (
                   <>
                      {/* Show emoji if it's not a path */}
                     {!lessonContent[currentCardIndex].image?.startsWith('/') && (
@@ -199,8 +230,10 @@ const ContentArea = () => {
                   </>
                 )}
                 
-                {renderCardContent(lessonContent[currentCardIndex])}
-              </div>
+                      {renderCardContent(lessonContent[currentCardIndex])}
+                    </>
+                  )}
+                </div>
             ) : (
               <p>
                 Welcome to the lesson on <strong>{selectedSubtopic.title}</strong>. 
